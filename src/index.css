@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme {
+  --nav-btn: #0152c8;
+  --submit-btn: #06358c;
+  --footer-bg: #1a1a1a;
+  --about-bg: #f8f8f8;
+}
