@@ -5,6 +5,8 @@ import ProjectImg3 from "../assets/proj-img-3.jpg";
 import ProjectImg4 from "../assets/proj-img-4.jpg";
 import ChooseUsImg from "../assets/img-11.png";
 
+import { motion } from "motion/react";
+
 type ProjectState = {
   image: string;
   title: string;
@@ -32,10 +34,32 @@ const Project = () => {
 
   return (
     <div className="max-sm:p-5 p-10">
-      <h1 className="font-semibold max-sm:text-3xl text-4xl max-sm:text-left text-center tracking-wide mb-3">
+      <motion.h1
+        initial={{ x: -50, opacity: 0 }}
+        whileInView={{ x: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{
+          type: "spring",
+          duration: 0.5,
+          stiffness: 100,
+          damping: 12,
+        }}
+        className="font-semibold max-sm:text-3xl text-4xl max-sm:text-left text-center tracking-wide mb-3"
+      >
         Our Successful Projects
-      </h1>
-      <span className="block opacity-75">
+      </motion.h1>
+      <motion.span
+        initial={{ x: 50, opacity: 0 }}
+        whileInView={{ x: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{
+          type: "spring",
+          duration: 0.5,
+          stiffness: 100,
+          damping: 12,
+        }}
+        className="block opacity-75"
+      >
         We specialize in high-quality glass, aluminum, and iron fabrication,
         delivering modern, durable, and aesthetically striking solutions for
         residential and commercial projects. From sleek balcony railings and
@@ -45,23 +69,45 @@ const Project = () => {
         elegance. Trust us to transform spaces with superior materials and
         attention to detail, creating lasting impressions and enhancing
         architectural beauty.
-      </span>
+      </motion.span>
 
       {/* in the future it will be pagination */}
       <div className="flex max-sm:flex-col flex-row justify-between mt-10 mb-30 gap-5">
         {project.map((item, i) => (
-          <div className="max-sm:w-full w-[25%]" key={i}>
+          <motion.div
+            initial={{ scale: 0 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{
+              type: "spring",
+              duration: 1,
+              stiffness: 100,
+              damping: 12,
+            }}
+            className="max-sm:w-full w-[25%]"
+            key={i}
+          >
             <img
               src={item.image}
               alt={`${item.title} image`}
               className="h-62.5 rounded-sm w-full hover:scale-105 duration-200"
             />
             <span className="block mt-5 text-center">{item.title}</span>
-          </div>
+          </motion.div>
         ))}
       </div>
 
-      <div>
+      <motion.div
+        initial={{ y: 50, opacity: 0 }}
+        whileInView={{ y: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{
+          type: "spring",
+          duration: 0.3,
+          stiffness: 100,
+          damping: 12,
+        }}
+      >
         <h1 className="max-sm:text-left text-center text-4xl font-semibold tracking-wide mb-15">
           Why Choose DGA&IFS
         </h1>
@@ -90,7 +136,7 @@ const Project = () => {
             </span>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

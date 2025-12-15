@@ -9,6 +9,8 @@ import Product7 from "../assets/img-8.jpg";
 import Product8 from "../assets/img-9.webp";
 import AboutImg from "../assets/img-10.png";
 
+import { motion } from "framer-motion";
+
 type ProductState = {
   img: string;
   desc: string;
@@ -34,26 +36,69 @@ const Section = () => {
 
   return (
     <div className="py-10 px-5">
-      <h1 className="text-5xl text-center tracking-wider my-10">
+      <motion.h1
+        initial={{ x: -50, opacity: 0 }}
+        whileInView={{ x: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{
+          type: "spring",
+          duration: 0.5,
+          stiffness: 100,
+          damping: 12,
+        }}
+        className="text-5xl text-center tracking-wider my-10"
+      >
         Hot Products
-      </h1>
+      </motion.h1>
 
       <div className="grid max-sm:grid-cols-1 grid-cols-4 grid-rows-2 max-sm:gap-5 gap-10 justify-between">
         {products.map((item, i) => (
           <div className="max-sm:h-75" key={i}>
-            <img
+            <motion.img
+              initial={{ scale: 0, rotate: 360 }}
+              whileInView={{ scale: 1, rotate: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{
+                type: "spring",
+                duration: 0.3,
+                stiffness: 100,
+                damping: 12,
+              }}
               src={item.img}
               alt="windows image"
               className="rounded-sm max-sm:w-full max-sm:h-[70%] hover:scale-105 duration-150"
             />
-            <span className="block mt-5 text-center max-sm:text-3xl text-[21px]">
+            <motion.span
+              initial={{ x: 50, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{
+                type: "spring",
+                duration: 0.8,
+                stiffness: 100,
+                damping: 10,
+                delay: 0.3,
+              }}
+              className="block mt-5 text-center max-sm:text-3xl text-[21px]"
+            >
               {item.desc}
-            </span>
+            </motion.span>
           </div>
         ))}
       </div>
 
-      <div className="flex max-sm:flex-col max-sm:p-5 flex-row justify-center gap-10 w-full p-10 mt-10 bg-(--about-bg)">
+      <motion.div
+        initial={{ x: 50, opacity: 0 }}
+        whileInView={{ x: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{
+          type: "spring",
+          duration: 0.8,
+          stiffness: 100,
+          damping: 12,
+        }}
+        className="flex max-sm:flex-col max-sm:p-5 flex-row justify-center gap-10 w-full p-10 mt-10 bg-(--about-bg)"
+      >
         <div className="max-sm:w-full w-1/2">
           <h2 className="text-3xl font-semibold mb-5">About Our Services</h2>
           <p className="opacity-75 mb-5">
@@ -85,7 +130,7 @@ const Section = () => {
         </div>
 
         <img src={AboutImg} className="max-sm:w-full w-1/2" alt="about image" />
-      </div>
+      </motion.div>
     </div>
   );
 };
